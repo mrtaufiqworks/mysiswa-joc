@@ -1,0 +1,8 @@
+# Larang semua akses HTTP ke folder ini
+Order Deny,Allow
+Deny from all
+
+# Tetapi benarkan akses kepada fail-fail tertentu jika perlu (contohnya fail CSS/JS – tiada di sini)
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico)$">
+    Allow from all
+</FilesMatch>

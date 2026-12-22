@@ -1,0 +1,15 @@
+# Jangan senaraikan kandungan folder
+Options -Indexes
+
+# Fail sensitif tidak boleh diakses melalui browser (.env, log, sql, backup, composer)
+<FilesMatch "(^\.|\.(env|log|sql|lock|bak|old|ini|md)$|^error_log$|^composer\.json$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Folder dalaman
+    RewriteRule ^(vendor|tmp|temp|database|templates)(/|$) - [F,L]
+    # Dokumen pelajar mesti melalui semakan log masuk (view_document.php)
+    RewriteRule ^uploads/(bank_statements|acceptance_docs)/(.+)$ view_document.php?d=$1&f=$2 [L,QSA]
+</IfModule>
